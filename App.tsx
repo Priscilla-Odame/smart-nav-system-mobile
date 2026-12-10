@@ -1,19 +1,21 @@
-import React from 'react';
-import { SafeAreaView, StyleSheet } from 'react-native';
-import LiveFeed from './components/ImageUploader';
+import React, { useState } from "react";
+import { Text, TouchableOpacity, View } from "react-native";
+
+import CameraCompnent from "./components/cameraFeed/feed";
+import MapsComponent from "./components/maps/map";
+import { screenWidth } from "./style.constants";
 
 export default function App() {
+  //component states
+  const [currentLanguage, setCurrentLanguage] = useState<string>("en");
+
   return (
-    <SafeAreaView style={styles.container}>
-      <LiveFeed />
-    </SafeAreaView>
+    <View style={{ flex: 1 }}>
+      <MapsComponent />
+      <CameraCompnent
+        currentLanguage={currentLanguage}
+        setCurrentLanguage={setCurrentLanguage}
+      />
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-});
